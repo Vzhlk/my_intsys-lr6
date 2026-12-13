@@ -1,0 +1,11 @@
+{
+  "schema": "nbformat5.10.4 passed",
+  "code_cells_compiled": 4,
+  "payload_sha256": "6d1e68d7033371816ed35daa92bc52b95a9d2a740c737d9999551747d92b17c6",
+  "source_commit": "f1f21d6eb0f2ee54c832db819bc36efbc0c02a4d",
+  "all_payload_hashes_verified": true,
+  "fresh_setup_partial3_complete10_archive_reuse": "passed offline fixtures",
+  "model_calls_in_validation": 0,
+  "actual_LR6_model_results": 0,
+  "unit_tests_passed": 55
+}
