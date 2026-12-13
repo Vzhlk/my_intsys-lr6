@@ -1,0 +1,13 @@
+{
+  "schema": "nbformat valid",
+  "compiled_cells": 4,
+  "frozen21_hashes_and_review_forecast": "verified",
+  "fresh_and_partial5_main_restore": "passed offline fixtures",
+  "main30_context10_defense1_completion": "passed offline fixtures",
+  "completed_archive_MLflow_receipt_reuse": "passed offline fixtures without any process calls",
+  "defense_CLI_links_to_main_and_context": "verified",
+  "frozen_document_drift_rejected": true,
+  "actual_model_calls_in_validation": 0,
+  "source_commit": "a3b5578efb0bcd4d80a6ac0e937cac7cfeec6922",
+  "payload_sha256": "2ba085295445838907832f4700cc68f0749b9c1bde3fa092d840134dd6b7b779"
+}

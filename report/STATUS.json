@@ -1,10 +1,10 @@
 {
-  "stage": "v2_debug_reviewed_frozen_preparing_main41_Colab",
+  "stage": "main41_Colab_notebook_ready_for_user",
   "actual_LR6_model_episodes": 20,
   "unit_tests_passed": 55,
-  "notebook": "notebooks/LR6_Debug_v2_Colab.ipynb",
-  "embedded_source_commit": "84b4ac0e1db5a99dd9fa99d3b81afadabedb06f1",
-  "source_archive_sha256": "005af2e9ed54667d2d3f08088c5651f5fac09d67843bb37325c7f624ab53df92",
+  "notebook": "notebooks/LR6_Main_Colab.ipynb",
+  "embedded_source_commit": "a3b5578efb0bcd4d80a6ac0e937cac7cfeec6922",
+  "source_archive_sha256": "2ba085295445838907832f4700cc68f0749b9c1bde3fa092d840134dd6b7b779",
   "next_user_action": "Import main notebook in Colab,T4,run all41 episodes,send lr6_main_results.zip",
   "baseline": "First t0 repeat of completed LR5 run20261213-110741-main-51182a; core/model/prompts unchanged",
   "report_completed": false,
@@ -20,5 +20,12 @@
     "main": 30,
     "context": 10,
     "defense-email-calendar": 1
+  },
+  "frozen_inputs": 21,
+  "mlflow_debug_runs_registered": 2,
+  "baseline_first_t0": {
+    "episodes": 30,
+    "successes": 13,
+    "new_model_calls": 0
   }
 }
