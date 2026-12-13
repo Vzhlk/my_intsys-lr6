@@ -1,0 +1,13 @@
+{
+  "notebook": "notebooks/LR6_Debug_v2_Colab.ipynb",
+  "schema": "nbformat valid",
+  "compiled_cells": 4,
+  "resume_and_execution_cells_unchanged_from_validated_v1": true,
+  "all_source_hashes_verified": true,
+  "original_LR4_core_and_prompts_unchanged": true,
+  "debug_episodes": 10,
+  "actual_v2_episodes": 0,
+  "unit_tests_passed_after_revision": 55,
+  "source_commit": "84b4ac0e1db5a99dd9fa99d3b81afadabedb06f1",
+  "payload_sha256": "005af2e9ed54667d2d3f08088c5651f5fac09d67843bb37325c7f624ab53df92"
+}
