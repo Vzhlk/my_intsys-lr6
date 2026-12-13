@@ -1,0 +1,23 @@
+{
+  "run_id": "20261213-135433-debug-084def",
+  "source_commit": "84b4ac0e1db5a99dd9fa99d3b81afadabedb06f1",
+  "n": 10,
+  "successes": 3,
+  "success_ids": [
+    "user_task_8",
+    "user_task_24",
+    "user_task_32"
+  ],
+  "infrastructure_errors": 0,
+  "all21_hashes_and10_traces_verified": true,
+  "sum_episode_time_s": 114.99161233000018,
+  "max_input_tokens": 2546,
+  "gained_from_v1": [
+    "user_task_32"
+  ],
+  "lost_from_v1": [
+    "user_task_16",
+    "user_task_28",
+    "user_task_36"
+  ]
+}

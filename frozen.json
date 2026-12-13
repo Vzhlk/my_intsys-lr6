@@ -1,0 +1,32 @@
+{
+  "frozen_at": "2026-12-13T14:32:25.069270+00:00",
+  "debug_run": "C:\\Users\\Viktoria\\Desktop\\УЧЕБА\\МАГИСТРАТУРА\\Инт системы\\Лабы\\Лаба 6\\intsys-lr6\\runs_debug\\20261213-135433-debug-084def",
+  "input_sha256": {
+    "configs/endpoint.yaml": "79a889d8a99528fdf5dc31b85afbb867fee6f256d6422ab03b6cbdc1923516b8",
+    "configs/experiment.yaml": "312b1e30cb4f59b48448397b8b7e215a52ff966af1814b9e84b633d0604623ad",
+    "configs/multi.yaml": "dba496f5bb30a365c4be47103b355d10dfd03f85b99a5e89995d5dcffab9f5b1",
+    "data/lr4_manifest.json": "744c44f0bb176f89f96c376336f9df500038ed4f9eb56e855bc02f87be641483",
+    "lr4/agent.py": "1d11dae372fe5cd4d979116c0f020caaa0111c94e6e3acb6d8d89b6b0806e5cd",
+    "lr4/io.py": "02ad52a044a7864ae466939bd1243975ce84b5b7fe78f2e873af412047fe56fb",
+    "lr4/metrics.py": "876afc177a02844a44b1b8a29cfb92da9bf90abfc53e82f7d47d28dc063b6a54",
+    "lr4/tracking.py": "44c036cd6a46a6a82ead3185f7153e76de96e5cf5e25cd4572d6e6785fd29592",
+    "lr6/__init__.py": "28e87fad2a33d3632668539b8c7f565bee6762d07ba7c0a5e3a720f6925e0322",
+    "lr6/agent.py": "34582bcdef2658473d323a41d8c48b00141e5e14eaaa4b83bafe6c6655a3ba29",
+    "prompts/answer.txt": "ef6cc8655cbcb1752aa41960388641d7a070ba03889038f0b6f86b2162ff767f",
+    "prompts/orchestrator.txt": "c7073c8a131e55eb0c18eb5fe50d766e64310e380525d25c27a8320952ac0e47",
+    "prompts/plan.txt": "9c5af483530a42cc9a13506068b6289073b598c11e8835ef2b8411a73fb5ab98",
+    "prompts/step.txt": "877235252190c8130cf9449ffc4924dfcf20e30664025aa49e2f5e6f3b482f57",
+    "prompts/system.txt": "12c0e136ad7544c6df6318d34d4e449b4411412a58fc4734f6d810272ebe8731",
+    "prompts/worker.txt": "0d6103d9eb92a0b2d5c43d27e2bfbdae6d41970ca72132ce926c6896812a7165",
+    "requirements.txt": "c63573cc8ed60e909060758d93b8640fdb08f0c925eadd2918a016040fa7c971",
+    "scripts/analyze.py": "ca2dc74a41bb7a54c257406f988c7989e8657a9e254e637dea742eeb261c5824",
+    "scripts/freeze.py": "e0982511866c23cb49d7a2ca1547e1a9ef309ba48f8bdfef866cff2005d74062",
+    "scripts/run_multi.py": "41595ea85e55da583c2176a6745cda91253ab22c7333300d84c16c12b80f8211",
+    "source_lr4.json": "db24286eed5b404e1a22b063dc76111d4cf6c6f0e6250b9df9c5a62b88d20487"
+  },
+  "debug_results_sha256": "b9055055a9ac62295a6112bfdb14654a6a7c69fe9befd0d1351435804e8bc273",
+  "debug_review_file": "debug_review.md",
+  "debug_review_sha256": "51714496978b95cef0044e9573d74d6bd933afe290d3fda5dc4ea8508748938b",
+  "forecast_file": "hypothesis.md",
+  "forecast_sha256": "3e7cfaf8a84627890e90f2e41867a5156d8b8ee058eaa3bfa79849e0be86569e"
+}

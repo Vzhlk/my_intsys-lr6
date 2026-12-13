@@ -11,4 +11,5 @@ mlflow*.db*
 report/qa/
 .env
 *.key
-lr6_artifacts.zip
+/lr6_artifacts.zip
+baseline/

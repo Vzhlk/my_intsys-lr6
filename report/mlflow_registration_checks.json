@@ -1,0 +1,7 @@
+{
+  "completed_debug_runs_registered": 2,
+  "repeat_same_result_sha_created_new_run": false,
+  "model_calls_in_registration": 0,
+  "registry_file": "data/mlflow_registry.json",
+  "tracking_is_derived_from_saved_rows_and_traces": true
+}

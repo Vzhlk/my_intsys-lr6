@@ -1,0 +1,18 @@
+{
+  "b9055055a9ac62295a6112bfdb14654a6a7c69fe9befd0d1351435804e8bc273": {
+    "run_id": "247a4bc28c624b41ad33a1ab849e9965",
+    "phase": "debug",
+    "saved_run": "20261213-135433-debug-084def",
+    "results_sha256": "b9055055a9ac62295a6112bfdb14654a6a7c69fe9befd0d1351435804e8bc273",
+    "source_commit": "84b4ac0e1db5a99dd9fa99d3b81afadabedb06f1",
+    "new_model_calls": 0
+  },
+  "4d02ba832072242a89336c2415b3ded65c916fe8571080f5cb668e4fc8022e96": {
+    "run_id": "edd5005b747c46f4ae7ca6292a92b5ec",
+    "phase": "debug",
+    "saved_run": "20261213-133051-debug-c23331",
+    "results_sha256": "4d02ba832072242a89336c2415b3ded65c916fe8571080f5cb668e4fc8022e96",
+    "source_commit": "f1f21d6eb0f2ee54c832db819bc36efbc0c02a4d",
+    "new_model_calls": 0
+  }
+}

@@ -1,16 +1,24 @@
 {
-  "stage": "debug_v2_Colab_notebook_ready_for_user",
-  "actual_LR6_model_episodes": 10,
+  "stage": "v2_debug_reviewed_frozen_preparing_main41_Colab",
+  "actual_LR6_model_episodes": 20,
   "unit_tests_passed": 55,
   "notebook": "notebooks/LR6_Debug_v2_Colab.ipynb",
   "embedded_source_commit": "84b4ac0e1db5a99dd9fa99d3b81afadabedb06f1",
   "source_archive_sha256": "005af2e9ed54667d2d3f08088c5651f5fac09d67843bb37325c7f624ab53df92",
-  "next_user_action": "Import v2 debug10 notebook in Colab,T4,run all,send lr6_debug_review.zip",
+  "next_user_action": "Import main notebook in Colab,T4,run all41 episodes,send lr6_main_results.zip",
   "baseline": "First t0 repeat of completed LR5 run20261213-110741-main-51182a; core/model/prompts unchanged",
   "report_completed": false,
   "debug_v1_successes": "5/10",
   "debug_v1_infrastructure_errors": 0,
   "debug_v1_run": "20261213-133051-debug-c23331",
-  "actual_v2_model_episodes": 0,
-  "actual_final_model_episodes": 0
+  "actual_v2_model_episodes": 10,
+  "actual_final_model_episodes": 0,
+  "debug_v2_run": "20261213-135433-debug-084def",
+  "debug_v2_successes": "3/10",
+  "debug_v2_infrastructure_errors": 0,
+  "main_plan": {
+    "main": 30,
+    "context": 10,
+    "defense-email-calendar": 1
+  }
 }
