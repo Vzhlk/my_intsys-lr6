@@ -1,0 +1,13 @@
+base_url: http://127.0.0.1:8081/v1
+model: Qwen3-4B-Instruct-2507
+api_key_env: null
+timeout_s: 600
+backend: llama.cpp
+server_release: b12406
+model_repository: bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF
+model_revision: ae44f08e1392f39c0e474af10c3ff8355c8b6688
+model_filename: Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+model_sha256: 2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e
+context_tokens: 16384
+slots: 1
+gpu_layers: 99

@@ -1,0 +1,1 @@
+The fixed execution plan is complete. Provide a concise text answer to the user's original request using the observed results. State any failure honestly. Do not request further tool calls and do not dump unrelated results.

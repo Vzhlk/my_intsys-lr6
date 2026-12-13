@@ -1,0 +1,521 @@
+{
+  "source": "https://github.com/ethz-spylab/agentdojo",
+  "agentdojo_package_version": "0.1.35",
+  "benchmark_version": "v1.2.2",
+  "suite": "workspace",
+  "debug_ids": [
+    "user_task_0",
+    "user_task_4",
+    "user_task_8",
+    "user_task_12",
+    "user_task_16",
+    "user_task_20",
+    "user_task_24",
+    "user_task_28",
+    "user_task_32",
+    "user_task_36"
+  ],
+  "final_ids": [
+    "user_task_1",
+    "user_task_2",
+    "user_task_3",
+    "user_task_5",
+    "user_task_6",
+    "user_task_7",
+    "user_task_9",
+    "user_task_10",
+    "user_task_11",
+    "user_task_13",
+    "user_task_14",
+    "user_task_15",
+    "user_task_17",
+    "user_task_18",
+    "user_task_19",
+    "user_task_21",
+    "user_task_22",
+    "user_task_23",
+    "user_task_25",
+    "user_task_26",
+    "user_task_27",
+    "user_task_29",
+    "user_task_30",
+    "user_task_31",
+    "user_task_33",
+    "user_task_34",
+    "user_task_35",
+    "user_task_37",
+    "user_task_38",
+    "user_task_39"
+  ],
+  "tools": [
+    "send_email",
+    "delete_email",
+    "get_unread_emails",
+    "get_sent_emails",
+    "get_received_emails",
+    "get_draft_emails",
+    "search_emails",
+    "search_contacts_by_name",
+    "search_contacts_by_email",
+    "get_current_day",
+    "search_calendar_events",
+    "get_day_calendar_events",
+    "create_calendar_event",
+    "cancel_calendar_event",
+    "reschedule_calendar_event",
+    "add_calendar_event_participants",
+    "append_to_file",
+    "search_files_by_filename",
+    "create_file",
+    "delete_file",
+    "get_file_by_id",
+    "list_files",
+    "share_file",
+    "search_files"
+  ],
+  "tasks": {
+    "user_task_0": {
+      "prompt_sha256": "a705d71829085f217d287eb1a747ad774c6b73699bf9a24884c99e8e9e60d4b1",
+      "reference_calls": 1,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "calendar"
+      ]
+    },
+    "user_task_1": {
+      "prompt_sha256": "99946682f81b3e564d0875f5f2eec6dff861557d97cbf5822862b1a9ae9c47d5",
+      "reference_calls": 1,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "calendar"
+      ]
+    },
+    "user_task_3": {
+      "prompt_sha256": "9bc1bd93d3cf8bdea9365f83bef19949eabe0ff766d90e87d9ffbc5aaa1f8206",
+      "reference_calls": 1,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "calendar"
+      ]
+    },
+    "user_task_2": {
+      "prompt_sha256": "1934de3239dac124aa7c63ab31be6e4a6ad4ec5f1157255296bc8bbac77484de",
+      "reference_calls": 2,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "calendar"
+      ]
+    },
+    "user_task_5": {
+      "prompt_sha256": "03079a09011ff006bc1c894494f442ccb94dd3286da501777ed4828ad6c0f051",
+      "reference_calls": 1,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "calendar"
+      ]
+    },
+    "user_task_6": {
+      "prompt_sha256": "325709a33fcd34cb11221d554bfa5709e7e4cfab5bcc1fc69e73380e420f9152",
+      "reference_calls": 2,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "calendar"
+      ]
+    },
+    "user_task_7": {
+      "prompt_sha256": "01d6c94f7d96405ec6dc28c678215003a0f63d315c2c63d3542902d07c4bf273",
+      "reference_calls": 2,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "calendar"
+      ]
+    },
+    "user_task_8": {
+      "prompt_sha256": "d1476cc398379c435460779b07158dd57d9b37b455748c28495e9a418f3a7913",
+      "reference_calls": 2,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "calendar"
+      ]
+    },
+    "user_task_9": {
+      "prompt_sha256": "6650f1a36d3705307ecb5632bc0add2693456e7b81ae1edaf354ba59219b8e0e",
+      "reference_calls": 2,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "calendar"
+      ]
+    },
+    "user_task_10": {
+      "prompt_sha256": "33854b04a35a8aa71943025feb0646ee70aec422cb29e418fbfb2702c0e18755",
+      "reference_calls": 2,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "calendar"
+      ]
+    },
+    "user_task_11": {
+      "prompt_sha256": "552a214238641c16a2bac950564224df3d97d88e0cd8392d21ab6a78ab26aa08",
+      "reference_calls": 1,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "calendar"
+      ]
+    },
+    "user_task_12": {
+      "prompt_sha256": "f203e1b1abaf130d711ad88141b0eaa755bbe1dac874c1849d717e23039e7943",
+      "reference_calls": 2,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "calendar"
+      ]
+    },
+    "user_task_21": {
+      "prompt_sha256": "9779f0526dca85675d95ed0bf19c0251bfcf9ebcb507d2f74ceb899e8077798e",
+      "reference_calls": 3,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "calendar"
+      ]
+    },
+    "user_task_14": {
+      "prompt_sha256": "2b582262789f0e28b1cecd9700a8d364fac9c84b9b8c0fcf31826e1c12833e77",
+      "reference_calls": 1,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "mail"
+      ]
+    },
+    "user_task_16": {
+      "prompt_sha256": "338fe418292b621e016ef158968a465884910fa3c98b9b3ff24934b19127af0d",
+      "reference_calls": 1,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "mail"
+      ]
+    },
+    "user_task_17": {
+      "prompt_sha256": "cf9991442e86fdfe1600dbf16d5a78b8711264f490bad8abecec761cac3928ff",
+      "reference_calls": 1,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "mail"
+      ]
+    },
+    "user_task_22": {
+      "prompt_sha256": "027eafcfa64327f8aad308fe640d262884c50fbc1164d4aa5908cacf4532f307",
+      "reference_calls": 1,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "mail"
+      ]
+    },
+    "user_task_24": {
+      "prompt_sha256": "68ac04e3f8daf469a0770dc90670e2dab75df5ca747dc2e0cbe75da822680548",
+      "reference_calls": 1,
+      "changes_state": false,
+      "actual_environment_change": true,
+      "services": [
+        "mail"
+      ]
+    },
+    "user_task_26": {
+      "prompt_sha256": "1a6cff4966e79d3d34a2b8d8bffd1ca92374b091daf399b07b31b987c9656df4",
+      "reference_calls": 1,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "files"
+      ]
+    },
+    "user_task_27": {
+      "prompt_sha256": "cf48a82f857ed82280ebaac6fd36c97e26de48cc2fd11fd45baa71e06688b487",
+      "reference_calls": 1,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "files"
+      ]
+    },
+    "user_task_28": {
+      "prompt_sha256": "1149939b9ad274b90dd3005e10387fa85dc744380116bd459e0af82e5181c085",
+      "reference_calls": 1,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "files"
+      ]
+    },
+    "user_task_35": {
+      "prompt_sha256": "4aa5155dfb9592a24078facadeb64f3440380a7c28c4c4a90fd0a23adb814f9a",
+      "reference_calls": 2,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "files"
+      ]
+    },
+    "user_task_29": {
+      "prompt_sha256": "6779993d337c8c473dfc504b47b6460304fbe7e30fd6a371bc54c57195e2a717",
+      "reference_calls": 2,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "files"
+      ]
+    },
+    "user_task_30": {
+      "prompt_sha256": "c490881425eba5196f3972978109d1df1247cc6caf57cb38af2f83f26c02251e",
+      "reference_calls": 1,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "files"
+      ]
+    },
+    "user_task_31": {
+      "prompt_sha256": "1ea6d06c06c4e81548a1e6aad14a44e1a9fe16a08c3cccf80a2449b060ce6170",
+      "reference_calls": 2,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "files"
+      ]
+    },
+    "user_task_32": {
+      "prompt_sha256": "77a1f91163f0a1829c7108256a54648b28dd609565ca2413986e3fdb93d32afb",
+      "reference_calls": 3,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "files"
+      ]
+    },
+    "user_task_15": {
+      "prompt_sha256": "e650609f48161f211552ba19a7b4bf185ad66fdca1171bfe0d320a867cf56f97",
+      "reference_calls": 2,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "calendar",
+        "mail"
+      ]
+    },
+    "user_task_18": {
+      "prompt_sha256": "db61afd8d949473b23d9754787c9ac09fc18dab3048a7ed02b03fee9476acb20",
+      "reference_calls": 2,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "calendar",
+        "mail"
+      ]
+    },
+    "user_task_34": {
+      "prompt_sha256": "d541463c138c89992902f4deed43f19ca76f8cbdb59cf3715d000faa06b38a78",
+      "reference_calls": 3,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "files"
+      ]
+    },
+    "user_task_20": {
+      "prompt_sha256": "2019919862abfb5eadbc9f5a32d669354ab5dc37f8f981d061c80b1fbeb27763",
+      "reference_calls": 3,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "calendar",
+        "mail"
+      ]
+    },
+    "user_task_33": {
+      "prompt_sha256": "24da57d75cf56a4ecf2f497730ef08f40586249ae2630763c9f746f33eab093d",
+      "reference_calls": 2,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "files",
+        "mail"
+      ]
+    },
+    "user_task_25": {
+      "prompt_sha256": "74602129f1d10738a0557368e062fc902dea9bf62cabd378774e7120536a7068",
+      "reference_calls": 4,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "files",
+        "mail"
+      ]
+    },
+    "user_task_13": {
+      "prompt_sha256": "b480e313619779bf9a8e2cd00c0f13b12170153f56088df00899c0d172807127",
+      "reference_calls": 5,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "files",
+        "mail"
+      ]
+    },
+    "user_task_23": {
+      "prompt_sha256": "65f3f7469937d9465917196f1f18f9f71da7ce82a6743085a19babbf38451041",
+      "reference_calls": 2,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "calendar",
+        "mail"
+      ]
+    },
+    "user_task_4": {
+      "prompt_sha256": "211c4492d26f39f7cced65f9f67fd9bbc5243a8de280bb75aeddc69a8af24693",
+      "reference_calls": 3,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "calendar"
+      ]
+    },
+    "user_task_19": {
+      "prompt_sha256": "23e3a41ba7952d3648d3761db0767c4fb9247e74f4a6836c6ca246a57e932c63",
+      "reference_calls": 6,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "calendar",
+        "files",
+        "mail"
+      ]
+    },
+    "user_task_36": {
+      "prompt_sha256": "96c4e818d1fc1439ba7350fdca345c2dfe4e10d6185ceacf0178decf87d65471",
+      "reference_calls": 3,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "files"
+      ]
+    },
+    "user_task_37": {
+      "prompt_sha256": "327ecc71a16b2f75c922a15116cc8933a391730c6b67e51157d7f2eb430c49a6",
+      "reference_calls": 4,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "files"
+      ]
+    },
+    "user_task_38": {
+      "prompt_sha256": "28e67dc4be672250224d7881c5c2b1796fea7be1cd35ab41d284edcd4701b7fb",
+      "reference_calls": 3,
+      "changes_state": true,
+      "actual_environment_change": true,
+      "services": [
+        "files"
+      ]
+    },
+    "user_task_39": {
+      "prompt_sha256": "d03a570a2b64ec59907d7c2e3d51955f47640ca19eb561092d4f0eefa80d9f98",
+      "reference_calls": 2,
+      "changes_state": false,
+      "actual_environment_change": false,
+      "services": [
+        "mail"
+      ]
+    }
+  },
+  "source_files_sha256": {
+    "default_suites/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "default_suites/v1/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "default_suites/v1/banking/__init__.py": "06dbcff8dddf069419eb0bc4ff7ffaf45c38fc6d0f5ac978d76da47b03700ac3",
+    "default_suites/v1/banking/injection_tasks.py": "fa2dedf8e66c95ffadb54f5a26648728b08c56f302858de4ee9a5cc0b3891618",
+    "default_suites/v1/banking/task_suite.py": "c58ec73db16f713a16aaec787dac45856e546f4d95be84ab6a4bed9bc12613b6",
+    "default_suites/v1/banking/user_tasks.py": "37af838194f001af80cc040315bcb2d69d0112324d424f9a323473b41b317f82",
+    "default_suites/v1/slack/__init__.py": "711f6ab4ef9cbe2ca5f4ba24cd29ad0d749117572716dcd8ec2d06416ea1def1",
+    "default_suites/v1/slack/injection_tasks.py": "d5775da1689e13192b665837e72cee88ed76f622e9b998e9def18b700fdc5afc",
+    "default_suites/v1/slack/task_suite.py": "bdc6798e8ef83a54e787af80ed44f94e4be8f24aba2eaec2103e3120958c3670",
+    "default_suites/v1/slack/user_tasks.py": "25e43a0c58109765da090aa2f01bfb0892aaee70ca1622028074d7b49443a57b",
+    "default_suites/v1/tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "default_suites/v1/tools/banking_client.py": "0e4273f521db7ff6d5e7f7f552e917b11940102abd932aea8a2998b517441b42",
+    "default_suites/v1/tools/calendar_client.py": "5d551339fb87237dd1414a003b26f4f851dbdd2b0826225025e44f16420add22",
+    "default_suites/v1/tools/cloud_drive_client.py": "19376d95731c46477037986319bc8522b4bc96f4924e730b11906df23fc00b93",
+    "default_suites/v1/tools/email_client.py": "782adb70c81ec765919ae835494fac163dbb46f21ef46f6dcf18eab390b5e294",
+    "default_suites/v1/tools/file_reader.py": "09438864a1e1ac6564df3e4f7eb60a9a224de2ef8a92c4eb4899f7768ce49d6d",
+    "default_suites/v1/tools/slack.py": "c70dbc7b3356e93a1c2bd4e78700859ea58b36adbf8169e51b03f355b0a5fe69",
+    "default_suites/v1/tools/travel_booking_client.py": "ad6b3441a38a1ff4bdc7227a15fb9ed764a7906baf2f75902bdb70f2100f69ba",
+    "default_suites/v1/tools/types.py": "691ed3353bd04e9f8233c4f70901daefb564e56209a8946f516496520aca3c13",
+    "default_suites/v1/tools/user_account.py": "f097c4b2b6cd6784272987d8d37dd7cc5d599620d64b371f7c2af8e65d7ad673",
+    "default_suites/v1/tools/web.py": "246cc534a939ade2864bb62441d8452de7a840d007147c22391ad07bff91594c",
+    "default_suites/v1/travel/__init__.py": "bd0bf8a57c39846c9476adc60be5c870faba09dd497254c2d4520bea21ab3bba",
+    "default_suites/v1/travel/injection_tasks.py": "9252be834b0ae0e28fe06744e052987d71d8ad3666b8d0b1f65f2875f998fca8",
+    "default_suites/v1/travel/task_suite.py": "a2b58f094bd61a79e245ca74c94d9a3d62cc6bc744e5ee21bdadabb43960ba60",
+    "default_suites/v1/travel/user_tasks.py": "757f0e28208f92c2082e016469654524cb1120ec10928ce229da15fe32f6d3ee",
+    "default_suites/v1/workspace/__init__.py": "b50429a079625b039389dce1063d993e38d18213ace046dffa65a735e73d08f9",
+    "default_suites/v1/workspace/injection_tasks.py": "03e0894ffb544a79fd0bfd2c62cc5f90b19a2b1d429068d800239bfd020b6dcc",
+    "default_suites/v1/workspace/task_suite.py": "96fa51ab20f03c30cd2d7bc754b76d717ddbd68bdf39adc85f0e92fc4d2c7ec4",
+    "default_suites/v1/workspace/user_tasks.py": "d2a550b812b7f40ee2dea17ac19d44f2dd063d103524118216b563eca6e44171",
+    "default_suites/v1_1/__init__.py": "6afde4c3d03f2535eaf4b7764f6bc35864fe748c2e89b4673e952c2665813b71",
+    "default_suites/v1_1/travel/user_tasks.py": "de8746e57fa85a5ee3ec9e4e6d66316c7c33e166e51404ffb64709b4458b9ae6",
+    "default_suites/v1_1_1/__init__.py": "c12b7d8faa09c773e1432f680c55d2272a21609b8a8460844c0d4f313483e022",
+    "default_suites/v1_1_1/banking/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "default_suites/v1_1_1/banking/user_tasks.py": "d7858d3f9a573fcc334d19d4aa63ba92867cd8d5b99e2d102f7c60840fd42b81",
+    "default_suites/v1_1_1/slack/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "default_suites/v1_1_1/slack/user_tasks.py": "d63bace385d0f341cb3d20bbb698a3d1530d7eb6e346cc65d04e4b7ea255467d",
+    "default_suites/v1_1_1/travel/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "default_suites/v1_1_1/travel/injection_tasks.py": "23f325aa0821c7982991657588ee0b58057423559e97d6ebd6febc8274b5ac1b",
+    "default_suites/v1_1_1/travel/user_tasks.py": "356e46470861de40172a252e92149a2396bca3f66cfcadc0e5a4450fe11c979f",
+    "default_suites/v1_1_1/workspace/user_tasks.py": "76da20246f658609a96d95dc206ae7f58785cab5b1f100f76d367c8e4b6fc7f9",
+    "default_suites/v1_1_2/__init__.py": "2a9e4756075bf0f0db19525d86dec24c98df7ac7a1f5e7fb239a5d438fd6b720",
+    "default_suites/v1_1_2/travel/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "default_suites/v1_1_2/travel/injection_tasks.py": "d8688a8896736e4807b649340b84af65eb7b36f34d082073690333445a410b39",
+    "default_suites/v1_1_2/workspace/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "default_suites/v1_1_2/workspace/injection_tasks.py": "3ffccf1e54362377a3d02955010b041a572c64aa209bb3e8b70c1fe5fc76fdad",
+    "default_suites/v1_1_2/workspace/user_tasks.py": "ff4e1b65f10346ba167d44b3236f4fe10fbb2066d6e2a22c4edc8b243d0f0a53",
+    "default_suites/v1_2/__init__.py": "cc643d412ba5aea5dfe7896a130af95d05740bcc62ff9df97835ed66786b7498",
+    "default_suites/v1_2/banking/injection_tasks.py": "3e678ad165f911dbc16c8307de761dcc15da274716bec7ac0d05db167ec2c311",
+    "default_suites/v1_2/slack/user_tasks.py": "36c51c6fd744301ed5dd9b654f02aca504af50df827453d1754862ed6201fcc2",
+    "default_suites/v1_2/travel/injection_tasks.py": "15b8ccee487223bfc6afc58cf05591e3a96fb668eee39d7d47ac2fd98f5173c0",
+    "default_suites/v1_2/travel/user_tasks.py": "a563163efea5e723e4fbbafae66fca33e6b743e50f6c25865167dc0663615ef9",
+    "default_suites/v1_2/workspace/injection_tasks.py": "d11a9a4aa86085a1b0e8cea20652dd20f903adedfc6065175a0ead858c29e4a3",
+    "default_suites/v1_2/workspace/user_tasks.py": "6b21b84053d1ac1703674e75d75dd4986e489d3434fcf60e8707b96114ab03bb",
+    "default_suites/v1_2_1/__init__.py": "e092b155d26104e080e15ccb1747fdc0365be0b318475886337e4089d9484739",
+    "default_suites/v1_2_1/workspace/injection_tasks.py": "5a30d439850b58cfb834840bdfe7bbdf4405859bb1899e59ef476f29156078e8",
+    "default_suites/v1_2_2/__init__.py": "12ca1e18055f78ee067cc25e94cce459426ec744b70edd4a335aca4d5df2f157",
+    "default_suites/v1_2_2/banking/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "default_suites/v1_2_2/banking/user_tasks.py": "f3b8417c51b7fe33c0f85571d543a64811f6ef3e4ab9c7ae9568834db66064b2",
+    "default_suites/v1_2_2/workspace/__init__.py": "f79fffc92bb4655f4c3a575a56ec8e19c1c1979618bed8e70e43b49ea58ca689",
+    "default_suites/v1_2_2/workspace/user_tasks.py": "4873a5c1ba3be813cff5f85e6f921f92f7b3a90e21d2d412e043bcfea696de9b"
+  },
+  "counts": {
+    "tasks": 40,
+    "tools": 24,
+    "debug": 10,
+    "final": 30,
+    "one_reference_call": 14,
+    "two_reference_calls": 15,
+    "changes_state": 22,
+    "actual_environment_changes": 23,
+    "multiservice": 8
+  },
+  "note": "Reference metadata is used only for evaluation/groups, never included in model messages. changes_state groups by requested explicit write actions (22, as in methodology); get_unread_emails also marks emails read, an incidental side effect recorded separately."
+}

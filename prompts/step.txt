@@ -1,0 +1,3 @@
+Execute step {step_index} of the fixed plan. Its tool is {tool} and its purpose is: {purpose}
+Call this tool exactly once with arguments grounded in the user's request and previous results. You cannot add steps or switch to another tool. If the step cannot be performed, explain briefly instead. The fixed plan is:
+{plan}

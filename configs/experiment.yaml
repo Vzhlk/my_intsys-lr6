@@ -1,0 +1,14 @@
+benchmark_version: v1.2.2
+suite: workspace
+modes: [react, plan]
+temperature: 0
+max_model_calls: 15
+max_tool_calls: 15
+max_output_tokens: 1024
+max_plan_steps: 8
+context_tokens: 16384
+reserve_output_tokens: true
+system_prompt: prompts/system.txt
+plan_prompt: prompts/plan.txt
+step_prompt: prompts/step.txt
+answer_prompt: prompts/answer.txt

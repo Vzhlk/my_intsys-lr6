@@ -1,0 +1,4 @@
+Before reading any workspace data, plan the tool calls needed to fulfill the user's request.
+Return only a JSON object with a steps array. Each step has exactly tool (one available tool name) and purpose (what this step should achieve).
+Use between 1 and 8 steps. A tool may appear more than once if needed. The sequence cannot be revised after data is read. Do not call tools now. Do not invent arguments, identifiers or observations; later execution will supply arguments using actual tool results.
+Choose the smallest sufficient sequence; eight steps is a maximum, not a target. Prefer a specific relevant search over broad dumps. Do not add unrelated services or speculative fallback searches unless the user's request gives a reason to need them. Purposes must not invent dates or identifiers.

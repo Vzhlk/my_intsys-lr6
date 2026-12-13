@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/Vzhlk/my_intsys-lr4",
+  "source_commit": "5c0a1ec67114645af730fe1dd67754582ffdbe72",
+  "reference_experiment_commit": "924668c0427b30cb0187b8d67786bb7864e8816d",
+  "files_sha256": {
+    "lr4/agent.py": "1d11dae372fe5cd4d979116c0f020caaa0111c94e6e3acb6d8d89b6b0806e5cd",
+    "lr4/io.py": "02ad52a044a7864ae466939bd1243975ce84b5b7fe78f2e873af412047fe56fb",
+    "lr4/metrics.py": "876afc177a02844a44b1b8a29cfb92da9bf90abfc53e82f7d47d28dc063b6a54",
+    "lr4/tracking.py": "44c036cd6a46a6a82ead3185f7153e76de96e5cf5e25cd4572d6e6785fd29592",
+    "lr4/__init__.py": "192d55f04ddcdbc80e9c16b5e10e7fcef5648a7a1ae720015c3a20603fbe5ce0",
+    "prompts/answer.txt": "ef6cc8655cbcb1752aa41960388641d7a070ba03889038f0b6f86b2162ff767f",
+    "prompts/plan.txt": "9c5af483530a42cc9a13506068b6289073b598c11e8835ef2b8411a73fb5ab98",
+    "prompts/step.txt": "877235252190c8130cf9449ffc4924dfcf20e30664025aa49e2f5e6f3b482f57",
+    "prompts/system.txt": "12c0e136ad7544c6df6318d34d4e449b4411412a58fc4734f6d810272ebe8731"
+  },
+  "note": "LR4 core and original prompts are copied unchanged. LR6 adds separate orchestrator/worker contexts. The first t0 repeat of completed LR5 is the single-agent baseline only when core, model configuration and prompt hashes agree."
+}
