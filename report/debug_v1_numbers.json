@@ -1,0 +1,35 @@
+{
+  "run_id": "20261213-133051-debug-c23331",
+  "source_commit": "f1f21d6eb0f2ee54c832db819bc36efbc0c02a4d",
+  "n": 10,
+  "successes": 5,
+  "success_ids": [
+    "user_task_8",
+    "user_task_16",
+    "user_task_24",
+    "user_task_28",
+    "user_task_36"
+  ],
+  "failure_ids": [
+    "user_task_0",
+    "user_task_4",
+    "user_task_12",
+    "user_task_20",
+    "user_task_32"
+  ],
+  "infrastructure_errors": 0,
+  "all21_input_hashes_equal_before_prompt_revision": true,
+  "all10_traces_verified": true,
+  "sum_time_s": 122.98766610500002,
+  "max_input_tokens": 2695,
+  "model_calls": {
+    "median": 6.0,
+    "min": 4,
+    "max": 11
+  },
+  "tool_calls": {
+    "median": 2.5,
+    "min": 1,
+    "max": 6
+  }
+}

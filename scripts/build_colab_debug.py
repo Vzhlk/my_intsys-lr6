@@ -3,6 +3,7 @@
 Importing is side-effect free. main() requires Git; notebook runtime does not
 fetch project source. No model, network or Git is used by static validation.
 """
+import argparse
 import base64
 import hashlib
 import io
@@ -367,13 +368,20 @@ def make_notebook(commit, payload):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--label', default='', choices=['', 'v2'])
+    args = parser.parse_args()
     commit, payload = build_payload()
     notebook = make_notebook(commit, payload)
+    if args.label:
+        notebook['metadata']['colab']['name'] = 'ЛР6_Отладка_' + args.label + '_Colab.ipynb'
+        notebook['cells'][0]['source'] += '\nВерсия v2: одно уточнение общих инструкций после первой отладки. Используются те же10 отладочных задач; итоговые задачи не запускались. Первая серия сохранена отдельно.\n'
     content = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
     # Round-trip JSON before writing either destination.
     assert json.loads(content) == notebook
-    paths = [ROOT / 'notebooks/LR6_Debug_Colab.ipynb',
-             ROOT.parent / 'ЛР6_Отладка_Colab.ipynb']
+    suffix = '_' + args.label if args.label else ''
+    paths = [ROOT / ('notebooks/LR6_Debug' + suffix + '_Colab.ipynb'),
+             ROOT.parent / ('ЛР6_Отладка' + suffix + '_Colab.ipynb')]
     for path in paths:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding='utf-8', newline='\n')

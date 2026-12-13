@@ -1,11 +1,14 @@
 {
-  "stage": "Colab_debug10_ready_for_user",
-  "actual_LR6_model_episodes": 0,
+  "stage": "debug_v1_reviewed_preparing_v2_general_prompt_revision",
+  "actual_LR6_model_episodes": 10,
   "unit_tests_passed": 55,
   "notebook": "notebooks/LR6_Debug_Colab.ipynb",
   "embedded_source_commit": "f1f21d6eb0f2ee54c832db819bc36efbc0c02a4d",
   "source_archive_sha256": "6d1e68d7033371816ed35daa92bc52b95a9d2a740c737d9999551747d92b17c6",
-  "next_user_action": "Import notebook in Colab, select T4, run all, send lr6_debug_review.zip",
+  "next_user_action": "Run version2 debug10 notebook and send lr6_debug_review.zip; final30 not started",
   "baseline": "First t0 repeat of completed LR5 run20261213-110741-main-51182a; core/model/prompts unchanged",
-  "report_completed": false
+  "report_completed": false,
+  "debug_v1_successes": "5/10",
+  "debug_v1_infrastructure_errors": 0,
+  "debug_v1_run": "20261213-133051-debug-c23331"
 }
