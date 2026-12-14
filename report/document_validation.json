@@ -1,0 +1,9 @@
+{
+  "pages": 5,
+  "including_title": true,
+  "all_pages_visually_reviewed": true,
+  "render": "report/qa/final-report-v2",
+  "reference_sha256_unchanged": "b14cb9f691e8f87e457f76c289f5271a0122e9700f75ef4d516ba93a34bb69e7",
+  "docx_sha256": "a3f7e0bcfc7223a2ad20ca8b5ba3f88720b49c56b52a460f6fb6323e340b8dce",
+  "pdf_sha256": "c37c8ff1beafb0fd931354832ca881e5987796a7ea2f0e701a11f6111e4ce5ef"
+}

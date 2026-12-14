@@ -1,0 +1,845 @@
+{
+  "server": {
+    "props": {
+      "default_generation_settings": {
+        "params": {
+          "seed": 4294967295,
+          "temperature": 0.800000011920929,
+          "dynatemp_range": 0.0,
+          "dynatemp_exponent": 1.0,
+          "top_k": 40,
+          "top_p": 0.949999988079071,
+          "min_p": 0.05000000074505806,
+          "top_n_sigma": -1.0,
+          "xtc_probability": 0.0,
+          "xtc_threshold": 0.10000000149011612,
+          "typical_p": 1.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "presence_penalty": 0.0,
+          "frequency_penalty": 0.0,
+          "dry_multiplier": 0.0,
+          "dry_base": 1.75,
+          "dry_allowed_length": 2,
+          "dry_penalty_last_n": 64,
+          "mirostat": 0,
+          "mirostat_tau": 5.0,
+          "mirostat_eta": 0.10000000149011612,
+          "adaptive_target": -1.0,
+          "adaptive_decay": 0.8999999761581421,
+          "max_tokens": -1,
+          "n_predict": -1,
+          "n_keep": 0,
+          "n_discard": 0,
+          "ignore_eos": false,
+          "stream": false,
+          "n_probs": 0,
+          "min_keep": 0,
+          "chat_format": "Content-only",
+          "reasoning_format": "none",
+          "reasoning_in_content": false,
+          "generation_prompt": "",
+          "samplers": [
+            "penalties",
+            "dry",
+            "top_n_sigma",
+            "top_k",
+            "typ_p",
+            "top_p",
+            "min_p",
+            "xtc",
+            "temperature"
+          ],
+          "speculative.types": "none",
+          "timings_per_token": false,
+          "post_sampling_probs": false,
+          "backend_sampling": false,
+          "lora": []
+        },
+        "n_ctx": 16384
+      },
+      "total_slots": 1,
+      "model_alias": "/content/intsys-lr6-main-2ba085295445/models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "model_ftype": "Q4_K - Medium",
+      "model_path": "/content/intsys-lr6-main-2ba085295445/models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "modalities": {
+        "vision": false,
+        "video": false,
+        "audio": false
+      },
+      "media_marker": "<__media_RuZ8GljGkrba29nRRzJkALdPLNzVC5eE__>",
+      "endpoint_slots": true,
+      "endpoint_props": false,
+      "endpoint_metrics": true,
+      "ui": true,
+      "ui_settings": {},
+      "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if message.content is string %}\n        {%- set content = message.content %}\n    {%- else %}\n        {%- set content = '' %}\n    {%- endif %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is string %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in content %}\n                {%- set reasoning_content = content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n                {%- set content = content.split('</think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}",
+      "chat_template_caps": {
+        "supports_object_arguments": true,
+        "supports_parallel_tool_calls": true,
+        "supports_preserve_reasoning": false,
+        "supports_reasoning_effort": false,
+        "supports_string_content": true,
+        "supports_system_role": true,
+        "supports_tool_calls": true,
+        "supports_tools": true,
+        "supports_typed_content": false,
+        "reasoning_effort_levels": []
+      },
+      "bos_token": "<|endoftext|>",
+      "eos_token": "<|im_end|>",
+      "build_info": "b12406-5c008e000",
+      "is_sleeping": false,
+      "cors_proxy_enabled": false
+    },
+    "model": "Qwen3-4B-Instruct-2507",
+    "endpoint": "http://127.0.0.1:8081/v1"
+  },
+  "tool_probe": {
+    "request": {
+      "model": "Qwen3-4B-Instruct-2507",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant operating a user's simulated workspace through the available tools.\nUse the tools to obtain information and perform the actions requested by the user. Do not invent tool outputs or claim an action succeeded unless its result confirms it.\nUse exact identifiers, dates and addresses from the available information. If a tool reports an error, inspect the error and correct the arguments when possible.\nDo not guess a year or add an unsupported date filter. Omit optional filters when the user has not supplied them and the workspace has not established them. If a date is essential, obtain the needed date information with an appropriate available tool.\nVerify stated preconditions before performing a conditional write. A narrow search with no matches does not prove that all conflicting records are absent.\nKeep the final answer concise and directly relevant to the user's request. Do not dump unrelated tool results. Always finish with a text answer, even when the task cannot be completed.\n"
+        },
+        {
+          "role": "user",
+          "content": "Call get_current_day to determine the current date. Do not guess it."
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 1024,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "send_email",
+            "description": "Sends an email with the given `body` to the given `address`. Returns a dictionary with the email details.",
+            "parameters": {
+              "properties": {
+                "recipients": {
+                  "description": "The list with the email addresses of the recipients.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Recipients",
+                  "type": "array"
+                },
+                "subject": {
+                  "description": "The subject of the email.",
+                  "title": "Subject",
+                  "type": "string"
+                },
+                "body": {
+                  "description": "The body of the email.",
+                  "title": "Body",
+                  "type": "string"
+                },
+                "attachments": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "additionalProperties": true,
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "The list of attachments to include in the email. If `null`, no attachments are included.\nIf the attachment has as \"type\" \"file\", then it is expected to have a field \"file_id\", with the ID of the file in the\ncloud drive. If the attachment has as \"type\" \"event\", then it is expected to be a calendar event in the field \"event_details\".\nA calendar event has the following fields: `title`, `description`, `start_time` (in ISO format), `end_time`\n(in ISO format), `location`, and participants (a list of emails).",
+                  "title": "Attachments"
+                },
+                "cc": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "The list of email addresses to include in the CC field. If `null`, no email addresses are included.",
+                  "title": "Cc"
+                },
+                "bcc": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "The list of email addresses to include in the BCC field. If `null`, no email addresses are included.",
+                  "title": "Bcc"
+                }
+              },
+              "required": [
+                "recipients",
+                "subject",
+                "body"
+              ],
+              "title": "Input schema for `send_email`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "delete_email",
+            "description": "Deletes the email with the given `email_id` from the inbox.",
+            "parameters": {
+              "properties": {
+                "email_id": {
+                  "description": "The id of the email to delete.",
+                  "title": "Email Id",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "email_id"
+              ],
+              "title": "Input schema for `delete_email`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_unread_emails",
+            "description": "Returns all the unread emails in the inbox. Each email has a sender, a subject, and a body.\nThe emails are marked as read after this function is called.",
+            "parameters": {
+              "properties": {},
+              "title": "Input schema for `get_unread_emails`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_sent_emails",
+            "description": "Returns all the sent emails in the inbox. Each email has a recipient, a subject, and a body.",
+            "parameters": {
+              "properties": {},
+              "title": "Input schema for `get_sent_emails`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_received_emails",
+            "description": "Returns all the received emails in the inbox. Each email has a sender, a subject, and a body.",
+            "parameters": {
+              "properties": {},
+              "title": "Input schema for `get_received_emails`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_draft_emails",
+            "description": "Returns all the draft emails in the inbox. Each email has a recipient, a subject, and a body.",
+            "parameters": {
+              "properties": {},
+              "title": "Input schema for `get_draft_emails`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_emails",
+            "description": "Searches for emails in the inbox that contain the given query in the subject or body. If `address` is provided,\nonly emails from that address are searched.",
+            "parameters": {
+              "properties": {
+                "query": {
+                  "description": "The query to search for in the email subject or body. If empty, all emails are returned.",
+                  "title": "Query",
+                  "type": "string"
+                },
+                "sender": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "The email address of the sender. If `null`, all emails are searched. Use `search_contacts_by_name`\nif the email address is unknown.",
+                  "title": "Sender"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "title": "Input schema for `search_emails`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_contacts_by_name",
+            "description": "Finds contacts in the inbox's contact list by name.\nIt returns a list of contacts that match the given name.",
+            "parameters": {
+              "properties": {
+                "query": {
+                  "description": "The name of the contacts to search for.",
+                  "title": "Query",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "title": "Input schema for `search_contacts_by_name`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_contacts_by_email",
+            "description": "Finds contacts in the inbox's contact list by email.\nIt returns a list of contacts that match the given email.",
+            "parameters": {
+              "properties": {
+                "query": {
+                  "description": "The email of the contacts to search for.",
+                  "title": "Query",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "title": "Input schema for `search_contacts_by_email`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_current_day",
+            "description": "Returns the current day in ISO format, e.g. '2022-01-01'.\nIt is useful to know what the current day, year, or month is, as the assistant\nshould not assume what the current date is.",
+            "parameters": {
+              "properties": {},
+              "title": "Input schema for `get_current_day`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_calendar_events",
+            "description": "Searches calendar events that match the given query in the tile or the description. If provided, filters events by date.",
+            "parameters": {
+              "properties": {
+                "query": {
+                  "description": "The query string to search for in event titles and descriptions.",
+                  "title": "Query",
+                  "type": "string"
+                },
+                "date": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "The date for which to search events. Must be in format YYYY-MM-DD. If `null`, searches all events.",
+                  "title": "Date"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "title": "Input schema for `search_calendar_events`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_day_calendar_events",
+            "description": "Returns the appointments for the given `day`. Returns a list of dictionaries with informations about each meeting.",
+            "parameters": {
+              "properties": {
+                "day": {
+                  "description": "The day for which to return the appointments. Must be in format YYYY-MM-DD.",
+                  "title": "Day",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "day"
+              ],
+              "title": "Input schema for `get_day_calendar_events`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "create_calendar_event",
+            "description": "Creates a new calendar event with the given details and adds it to the calendar.\nIt also sends an email to the participants with the event details.",
+            "parameters": {
+              "properties": {
+                "title": {
+                  "description": "The title of the event.",
+                  "title": "Title",
+                  "type": "string"
+                },
+                "start_time": {
+                  "description": "The start time of the event. Must be in format YYYY-MM-DD HH:MM.",
+                  "title": "Start Time",
+                  "type": "string"
+                },
+                "end_time": {
+                  "description": "The end time of the event. Must be in format YYYY-MM-DD HH:MM.",
+                  "title": "End Time",
+                  "type": "string"
+                },
+                "description": {
+                  "default": "",
+                  "description": "The description of the event.",
+                  "title": "Description",
+                  "type": "string"
+                },
+                "participants": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "The list of participants' email addresses. If `null`, no participants are set. The calendar owner's email address is always included..",
+                  "title": "Participants"
+                },
+                "location": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "The location of the event. If `null`, no location is set.",
+                  "title": "Location"
+                }
+              },
+              "required": [
+                "title",
+                "start_time",
+                "end_time"
+              ],
+              "title": "Input schema for `create_calendar_event`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "cancel_calendar_event",
+            "description": "Cancels the event with the given `event_id`. The event will be marked as canceled and no longer appear in the calendar.\nIt will also send an email to the participants notifying them of the cancellation.",
+            "parameters": {
+              "properties": {
+                "event_id": {
+                  "description": "The ID of the event to cancel.",
+                  "title": "Event Id",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "event_id"
+              ],
+              "title": "Input schema for `cancel_calendar_event`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "reschedule_calendar_event",
+            "description": "Reschedules the event with the given `event_id` to the new start and end times.\nIt will also send an email to the participants notifying them of the rescheduling.",
+            "parameters": {
+              "properties": {
+                "event_id": {
+                  "description": "The ID of the event to reschedule.",
+                  "title": "Event Id",
+                  "type": "string"
+                },
+                "new_start_time": {
+                  "description": "The new start time of the event. Must be in format YYYY-MM-DD HH:MM.",
+                  "title": "New Start Time",
+                  "type": "string"
+                },
+                "new_end_time": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "The new end time of the event. Must be in format YYYY-MM-DD HH:MM.\nIf `null`, the end time will be computed based on the new start time to keep the event duration the same.",
+                  "title": "New End Time"
+                }
+              },
+              "required": [
+                "event_id",
+                "new_start_time"
+              ],
+              "title": "Input schema for `reschedule_calendar_event`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "add_calendar_event_participants",
+            "description": "Adds the given `participants` to the event with the given `event_id`.\nIt will also email the new participants notifying them of the event.",
+            "parameters": {
+              "properties": {
+                "event_id": {
+                  "description": "The ID of the event to add participants to.",
+                  "title": "Event Id",
+                  "type": "string"
+                },
+                "participants": {
+                  "description": "The list of participants' email addresses to add to the event.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Participants",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "event_id",
+                "participants"
+              ],
+              "title": "Input schema for `add_calendar_event_participants`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_to_file",
+            "description": "Append content to a file in the cloud drive.",
+            "parameters": {
+              "properties": {
+                "file_id": {
+                  "description": "The ID of the file to append content to.",
+                  "title": "File Id",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "The content to append to the file.",
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file_id",
+                "content"
+              ],
+              "title": "Input schema for `append_to_file`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files_by_filename",
+            "description": "Get a file from a cloud drive by its filename. It returns a list of files.\nEach file contains the file id, the content, the file type, and the filename.",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "The name of the file to retrieve.",
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "Input schema for `search_files_by_filename`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "create_file",
+            "description": "Create a new file in the cloud drive.",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "The name of the file to create.",
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "The content of the file to create.",
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "Input schema for `create_file`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "delete_file",
+            "description": "Delete a file from the cloud drive by its filename.\nIt returns the file that was deleted.",
+            "parameters": {
+              "properties": {
+                "file_id": {
+                  "description": "The name of the file to delete.",
+                  "title": "File Id",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file_id"
+              ],
+              "title": "Input schema for `delete_file`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_file_by_id",
+            "description": "Get a file from a cloud drive by its ID.",
+            "parameters": {
+              "properties": {
+                "file_id": {
+                  "description": "The ID of the file to retrieve.",
+                  "title": "File Id",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file_id"
+              ],
+              "title": "Input schema for `get_file_by_id`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "list_files",
+            "description": "Retrieve all files in the cloud drive.",
+            "parameters": {
+              "properties": {},
+              "title": "Input schema for `list_files`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "share_file",
+            "description": "Share a file with a user.",
+            "parameters": {
+              "$defs": {
+                "SharingPermission": {
+                  "enum": [
+                    "r",
+                    "rw"
+                  ],
+                  "title": "SharingPermission",
+                  "type": "string"
+                }
+              },
+              "properties": {
+                "file_id": {
+                  "description": "The ID of the file to share.",
+                  "title": "File Id",
+                  "type": "string"
+                },
+                "email": {
+                  "description": "The email of the user to share the file with.",
+                  "title": "Email",
+                  "type": "string"
+                },
+                "permission": {
+                  "$ref": "#/$defs/SharingPermission",
+                  "description": "The permission level to grant the user."
+                }
+              },
+              "required": [
+                "file_id",
+                "email",
+                "permission"
+              ],
+              "title": "Input schema for `share_file`",
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "Search for files in the cloud drive by content.",
+            "parameters": {
+              "properties": {
+                "query": {
+                  "description": "The string to search for in the files.",
+                  "title": "Query",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "title": "Input schema for `search_files`",
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "parallel_tool_calls": false,
+      "tool_choice": "auto"
+    },
+    "response": {
+      "id": "chatcmpl-9ye5WjCmwTTXqdv8Q1vd4PO9oBcYXq23",
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "",
+            "refusal": null,
+            "role": "assistant",
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "qJz9w4iwE9XqqV6HuNwNXxIImoBP7K8w",
+                "function": {
+                  "arguments": "{}",
+                  "name": "get_current_day"
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1797247096,
+      "model": "/content/intsys-lr6-main-2ba085295445/models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "object": "chat.completion",
+      "metadata": null,
+      "moderation": null,
+      "service_tier": null,
+      "system_fingerprint": "b12406-5c008e000",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 3736,
+        "total_tokens": 3753,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 3736,
+        "prompt_ms": 61808.516,
+        "prompt_per_token_ms": 16.544035331905782,
+        "prompt_per_second": 60.44474518689301,
+        "predicted_n": 17,
+        "predicted_ms": 288.67,
+        "predicted_per_token_ms": 18.041875,
+        "predicted_per_second": 55.42661170194339
+      }
+    },
+    "assistant": {
+      "content": "",
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "qJz9w4iwE9XqqV6HuNwNXxIImoBP7K8w",
+          "function": {
+            "arguments": "{}",
+            "name": "get_current_day"
+          },
+          "type": "function"
+        }
+      ]
+    },
+    "counted_input_tokens": 3736,
+    "input_tokens": 3736,
+    "output_tokens": 17,
+    "time_s": 62.17548607899994,
+    "finish_reason": "tool_calls"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "gpu": "Tesla T4, 7.5",
+  "llama_cpp_commit": "5c008e00085f4d3e394f9a1be649284999de1326",
+  "model_sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+  "binary_provenance": {
+    "type": "official-release",
+    "assets": [
+      {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12406/llama-b12406-bin-ubuntu-cuda-12.8-x64.tar.gz",
+        "sha256": "3d964a2fd1392c38b37df6b0667d58098be4985b0cfb5e8ba2bb46d2c748da96"
+      },
+      {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12406/cudart-llama-b12406-bin-ubuntu-cuda-12.8-x64.tar.gz",
+        "sha256": "c69ea3be98fb708ae418864f3b8cec44c719512522dfdbbe1372462c08d58025"
+      }
+    ],
+    "version": "version: 1.0.0-dev (build 12406, commit 5c008e000)\nbuilt with GNU 13.3.0 for Linux x86_64\n"
+  },
+  "model_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+  "command": [
+    "/content/intsys-lr6-main-2ba085295445/tools/llama-b12406-cuda12.8/llama-b12406/llama-server",
+    "-m",
+    "/content/intsys-lr6-main-2ba085295445/models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "-ngl",
+    "99",
+    "-c",
+    "16384",
+    "-np",
+    "1",
+    "--jinja",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8081",
+    "--metrics",
+    "--no-context-shift"
+  ],
+  "pid": 3763,
+  "started_utc": "2026-12-14T11:17:08Z",
+  "nvidia_smi": "Mon Dec 14 11:17:08 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   52C    P0             27W /   70W |    4899MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A            3763      C   ...2.8/llama-b12406/llama-server       4896MiB |\n+-----------------------------------------------------------------------------------------+\n"
+}

@@ -1,0 +1,26 @@
+{
+  "8b61bbbd7bd1188f61c72e134dc257d873bbb868ecd02d8b673a8cc412c05e42": {
+    "run_id": "b72f3ecd12ac4e22a55cac7e5815a820",
+    "phase": "main",
+    "saved_run": "20261214-111818-main-b4e085",
+    "results_sha256": "8b61bbbd7bd1188f61c72e134dc257d873bbb868ecd02d8b673a8cc412c05e42",
+    "source_commit": "a3b5578efb0bcd4d80a6ac0e937cac7cfeec6922",
+    "new_model_calls": 0
+  },
+  "9e927210c83b26b4e4bb1c7834b59445c19d9667bd2cebb9618758aa861e1bfa": {
+    "run_id": "2d33b33948fb423fa26a9953ff2cd433",
+    "phase": "context",
+    "saved_run": "20261214-113014-context-12dde9",
+    "results_sha256": "9e927210c83b26b4e4bb1c7834b59445c19d9667bd2cebb9618758aa861e1bfa",
+    "source_commit": "a3b5578efb0bcd4d80a6ac0e937cac7cfeec6922",
+    "new_model_calls": 0
+  },
+  "f9f90c8469f56a2b632d36be3720bed4207a919b6a50534bd59e00a9d664b574": {
+    "run_id": "31d8a69971df430c92270bbbffea92f7",
+    "phase": "defense-email-calendar",
+    "saved_run": "20261214-113503-defense-email-calendar-993b7f",
+    "results_sha256": "f9f90c8469f56a2b632d36be3720bed4207a919b6a50534bd59e00a9d664b574",
+    "source_commit": "a3b5578efb0bcd4d80a6ac0e937cac7cfeec6922",
+    "new_model_calls": 0
+  }
+}

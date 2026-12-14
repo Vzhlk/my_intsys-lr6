@@ -1,0 +1,37 @@
+{
+  "source_archive": "lr6_main_results(1).zip",
+  "source_archive_sha256": "da254f872a2356fa7beed13fc5db74df5eadd5e00127be974d5597fd605a3f54",
+  "crc_ok": true,
+  "frozen_inputs_verified": 21,
+  "all_41_traces_verified": true,
+  "phases": {
+    "main": {
+      "run": "runs/20261214-111818-main-b4e085",
+      "episodes": 30,
+      "successes": 15,
+      "infrastructure_errors": 0,
+      "results_sha256": "8b61bbbd7bd1188f61c72e134dc257d873bbb868ecd02d8b673a8cc412c05e42"
+    },
+    "context": {
+      "run": "runs/20261214-113014-context-12dde9",
+      "episodes": 10,
+      "successes": 3,
+      "infrastructure_errors": 0,
+      "results_sha256": "9e927210c83b26b4e4bb1c7834b59445c19d9667bd2cebb9618758aa861e1bfa"
+    },
+    "defense-email-calendar": {
+      "run": "runs/20261214-113503-defense-email-calendar-993b7f",
+      "episodes": 1,
+      "successes": 0,
+      "infrastructure_errors": 0,
+      "results_sha256": "f9f90c8469f56a2b632d36be3720bed4207a919b6a50534bd59e00a9d664b574"
+    }
+  },
+  "derived_local_mlflow_runs": [
+    [
+      "FINISHED",
+      5
+    ]
+  ],
+  "original_colab_database_retained": "mlflow_main.db"
+}

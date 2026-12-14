@@ -1,0 +1,11 @@
+{
+  "source_commit": "a3b5578efb0bcd4d80a6ac0e937cac7cfeec6922",
+  "payload_sha256": "2ba085295445838907832f4700cc68f0749b9c1bde3fa092d840134dd6b7b779",
+  "frozen_sha256": "46cf13d69707751305538ff86a7fa5ef1db32efffd10717f68ad7d96a6ae6c86",
+  "logger_sha256": "bef7f9bb233e618792d3d9ee9f74bbcc6aded6913675a54a1ef4208d80f154e8",
+  "logged_results_sha256": {
+    "main": "8b61bbbd7bd1188f61c72e134dc257d873bbb868ecd02d8b673a8cc412c05e42",
+    "context": "9e927210c83b26b4e4bb1c7834b59445c19d9667bd2cebb9618758aa861e1bfa",
+    "defense-email-calendar": "f9f90c8469f56a2b632d36be3720bed4207a919b6a50534bd59e00a9d664b574"
+  }
+}

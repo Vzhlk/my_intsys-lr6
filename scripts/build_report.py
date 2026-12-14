@@ -26,7 +26,7 @@ TEMPLATE = ROOT.parent.parent / "Лаба 0" / "Лаба_0_отчет.docx"
 DST = ROOT.parent / "Лаба_6_отчет.docx"
 LS = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
 THEME = "Мультиагентная система: оркестратор и специализированные исполнители"
-DATE = "13.12.2026"
+DATE = "14.12.2026"
 
 
 def retitle(body_elements):
